@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthcare Symptom Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Educational project demo</p>
+        <h1>Healthcare Symptom Checker</h1>
+        <p class="lede">
+          Describe symptoms in plain language to receive likely educational possibilities,
+          suggested next steps, and urgent warning guidance.
+        </p>
+        <div class="callout">
+          This tool is not a medical diagnosis. For emergencies or rapidly worsening symptoms,
+          seek urgent professional care immediately.
+        </div>
+      </section>
+
+      <section class="panel">
+        <form id="symptom-form" class="form">
+          <label>
+            Symptoms
+            <textarea
+              id="symptoms"
+              name="symptoms"
+              rows="6"
+              placeholder="Example: fever, body aches, dry cough for two days"
+              required
+            ></textarea>
+          </label>
+
+          <div class="grid">
+            <label>
+              Age
+              <input id="age" name="age" type="number" min="0" max="120" placeholder="34" />
+            </label>
+
+            <label>
+              Duration
+              <input
+                id="duration"
+                name="duration"
+                type="text"
+                placeholder="2 days"
+                maxlength="120"
+              />
+            </label>
+
+            <label>
+              Severity
+              <select id="severity" name="severity">
+                <option value="">Select severity</option>
+                <option value="mild">Mild</option>
+                <option value="moderate">Moderate</option>
+                <option value="severe">Severe</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="submit-button" type="submit">Check symptoms</button>
+        </form>
+      </section>
+
+      <section id="result-panel" class="panel result-panel hidden">
+        <div class="panel-header">
+          <h2>Assessment</h2>
+          <span id="result-source" class="tag"></span>
+        </div>
+
+        <p id="summary" class="summary"></p>
+
+        <div class="result-grid">
+          <article>
+            <h3>Probable conditions</h3>
+            <ul id="conditions-list"></ul>
+          </article>
+          <article>
+            <h3>Recommended next steps</h3>
+            <ul id="steps-list"></ul>
+          </article>
+        </div>
+
+        <article>
+          <h3>Warning signs</h3>
+          <ul id="warnings-list"></ul>
+        </article>
+
+        <p id="disclaimer" class="disclaimer"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Recent checks</h2>
+          <button id="refresh-history" type="button" class="ghost-button">Refresh</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
